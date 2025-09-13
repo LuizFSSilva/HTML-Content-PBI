@@ -1,0 +1,247 @@
+HTMLCardVSOKR = 
+VAR AddCards =
+    ADDCOLUMNS (
+        VALUES ( VS_Celula_Relacional[Value Stream] ), -- aqui cada card por Empresa
+
+        "okr_estrategico_afazer", [@Sum_AFazerE],
+        "okr_estrategico_atrasado", [@Sum_AtrasadoE],
+        "okr_estrategico_cancelado", [@Sum_CanceladoE],
+        "okr_estrategico_emprogresso", [@Sum_EmProgressoE],
+        "okr_estrategico_finalizado", [@Sum_FinalizadoE],
+
+        "objetivo_tatico_afazer", [@Sum_AFazerT],
+        "objetivo_tatico_atrasado", [@Sum_AtrasadoT],
+        "objetivo_tatico_cancelado", [@Sum_CanceladoT],
+        "objetivo_tatico_emprogresso", [@Sum_EmProgressoT],
+        "objetivo_tatico_finalizado", [@Sum_FinalizadoT],
+
+        "kr_tatico_afazer", [@AFazerT],
+        "kr_tatico_atrasado", [@AtrasadoT],
+        "kr_tatico_cancelado", [@CanceladoT],
+        "kr_tatico_emprogresso", [@EmProgressoT],
+        "kr_tatico_finalizado", [@FinalizadoT],
+
+        "epico_afazer", [@AFazerP],
+        "epico_atrasado", [@AtrasadoP],
+        "epico_cancelado", [@CanceladoP],
+        "epico_emprogresso", [@EmProgressoP],
+        "epico_finalizado", [@FinalizadoP],
+
+        "avanco_tatico", [!Med_%_Avanco_Geral],
+        "nao_avanco_tatico", [!Med_%_Avanco_N]
+        
+    )
+RETURN
+"<div style='display:flex; flex-wrap:wrap; gap:16px; max-width:1920px; height:712px; font-family:Segoe UI; justify-content:center; align-items:flex-start; padding:12px; box-sizing:border-box;'>" &
+CONCATENATEX (
+    AddCards,
+    "
+    <div style='background:white; border-radius:8px; padding:16px; 
+                box-shadow:0 2px 8px rgba(0,0,0,0.1); 
+                width:360px; min-height:280px; max-height:680px;
+                border:1px solid #e8e8e8;'>
+        <div style='font-size:18px; font-weight:bold; color:#d63384; 
+                    margin-bottom:16px; border-bottom:2px solid #f0f0f0; 
+                    padding-bottom:8px; text-align:center;'>
+            " & VS_Celula_Relacional[Value Stream] & "
+        </div>
+        
+        <!-- OKR Estratégico -->
+        <div style='margin-bottom:12px; display:flex; align-items:center;'>
+            
+            <!-- Texto fixo -->
+            <span style='font-size:15px; color:#333; font-weight:600; min-width:120px;'>
+                OKR Estratégico
+            </span>
+            
+            <!-- Barra dinâmica -->
+            <div style='flex:1; margin-left:14px; display:flex; overflow:hidden; border-radius:4px; height:24px;'>
+                " &
+                IF([@Sum_AFazerE] > 0,
+                    "<div style='background:#888888; flex:" & [@Sum_AFazerE] & ";
+                                color:white; font-size:13px; text-align:center; 
+                                display:flex; align-items:center; justify-content:center; font-weight:bold;'>" & [@Sum_AFazerE] & "</div>",
+                    ""
+                ) &
+                IF([@Sum_AtrasadoE] > 0,
+                    "<div style='background:#A70F2D; flex:" & [@Sum_AtrasadoE] & ";
+                                color:white; font-size:13px; text-align:center; 
+                                display:flex; align-items:center; justify-content:center; font-weight:bold;'>" & [@Sum_AtrasadoE] & "</div>",
+                    ""
+                ) &
+                IF([@Sum_CanceladoE] > 0,
+                    "<div style='background:#F58721; flex:" & [@Sum_CanceladoE] & ";
+                                color:white; font-size:13px; text-align:center; 
+                                display:flex; align-items:center; justify-content:center; font-weight:bold;'>" & [@Sum_CanceladoE] & "</div>",
+                    ""
+                ) &
+                IF([@Sum_EmProgressoE] > 0,
+                    "<div style='background:#33C733; flex:" & [@Sum_EmProgressoE] & ";
+                                color:white; font-size:13px; text-align:center; 
+                                display:flex; align-items:center; justify-content:center; font-weight:bold;'>" & [@Sum_EmProgressoE] & "</div>",
+                    ""
+                ) &
+                IF([@Sum_FinalizadoE] > 0,
+                    "<div style='background:#3E7FF7; flex:" & [@Sum_FinalizadoE] & ";
+                                color:white; font-size:13px; text-align:center; 
+                                display:flex; align-items:center; justify-content:center; font-weight:bold;'>" & [@Sum_FinalizadoE] & "</div>",
+                    ""
+                )
+                & "
+            </div>
+        </div>
+
+
+        <!-- Objetivo Tático -->
+        <div style='margin-bottom:12px; display:flex; align-items:center;'>
+            <span style='font-size:15px; color:#333; font-weight:600; min-width:120px;'>
+                Objetivo Tático
+            </span>
+            <div style='flex:1; margin-left:14px; display:flex; overflow:hidden; border-radius:4px; height:24px;'>
+                " &
+                IF([@Sum_AFazerT] > 0,
+                    "<div style='background:#888888; flex:" & [@Sum_AFazerT] & "; 
+                                color:white; font-size:13px; text-align:center; 
+                                display:flex; align-items:center; justify-content:center; font-weight:bold;'>" & [@Sum_AFazerT] & "</div>",
+                    ""
+                ) &
+                IF([@Sum_AtrasadoT] > 0,
+                    "<div style='background:#A70F2D; flex:" & [@Sum_AtrasadoT] & "; 
+                                color:white; font-size:13px; text-align:center; 
+                                display:flex; align-items:center; justify-content:center; font-weight:bold;'>" & [@Sum_AtrasadoT] & "</div>",
+                    ""
+                ) &
+                IF([@Sum_CanceladoT] > 0,
+                    "<div style='background:#F58721; flex:" & [@Sum_CanceladoT] & "; 
+                                color:white; font-size:13px; text-align:center; 
+                                display:flex; align-items:center; justify-content:center; font-weight:bold;'>" & [@Sum_CanceladoT] & "</div>",
+                    ""
+                ) &
+                IF([@Sum_EmProgressoT] > 0,
+                    "<div style='background:#33C733; flex:" & [@Sum_EmProgressoT] & "; 
+                                color:white; font-size:13px; text-align:center; 
+                                display:flex; align-items:center; justify-content:center; font-weight:bold;'>" & [@Sum_EmProgressoT] & "</div>",
+                    ""
+                ) &
+                IF([@Sum_FinalizadoT] > 0,
+                    "<div style='background:#3E7FF7; flex:" & [@Sum_FinalizadoT] & "; 
+                                color:white; font-size:13px; text-align:center; 
+                                display:flex; align-items:center; justify-content:center; font-weight:bold;'>" & [@Sum_FinalizadoT] & "</div>",
+                    ""
+                )
+                & "
+            </div>
+        </div>
+
+
+        <!-- KR Tático -->
+        <div style='margin-bottom:12px; display:flex; align-items:center;'>
+            <span style='font-size:15px; color:#333; font-weight:600; min-width:120px;'>
+                KR Tático
+            </span>
+            <div style='flex:1; margin-left:14px; display:flex; overflow:hidden; border-radius:4px; height:24px;'>
+                " &
+                IF([@AFazerT] > 0,
+                    "<div style='background:#888888; flex:" & [@AFazerT] & "; 
+                                color:white; font-size:13px; text-align:center; 
+                                display:flex; align-items:center; justify-content:center; font-weight:bold;'>" & [@AFazerT] & "</div>",
+                    ""
+                ) &
+                IF([@AtrasadoT] > 0,
+                    "<div style='background:#A70F2D; flex:" & [@AtrasadoT] & "; 
+                                color:white; font-size:13px; text-align:center; 
+                                display:flex; align-items:center; justify-content:center; font-weight:bold;'>" & [@AtrasadoT] & "</div>",
+                    ""
+                ) &
+                IF([@CanceladoT] > 0,
+                    "<div style='background:#F58721; flex:" & [@CanceladoT] & "; 
+                                color:white; font-size:13px; text-align:center; 
+                                display:flex; align-items:center; justify-content:center; font-weight:bold;'>" & [@CanceladoT] & "</div>",
+                    ""
+                ) &
+                IF([@EmProgressoT] > 0,
+                    "<div style='background:#33C733; flex:" & [@EmProgressoT] & "; 
+                                color:white; font-size:13px; text-align:center; 
+                                display:flex; align-items:center; justify-content:center; font-weight:bold;'>" & [@EmProgressoT] & "</div>",
+                    ""
+                ) &
+                IF([@FinalizadoT] > 0,
+                    "<div style='background:#3E7FF7; flex:" & [@FinalizadoT] & "; 
+                                color:white; font-size:13px; text-align:center; 
+                                display:flex; align-items:center; justify-content:center; font-weight:bold;'>" & [@FinalizadoT] & "</div>",
+                    ""
+                )
+                & "
+            </div>
+        </div>
+
+
+        <!-- Épico KR Tático -->
+        <div style='margin-bottom:12px; display:flex; align-items:center;'>
+            <span style='font-size:15px; color:#333; font-weight:600; min-width:120px;'>
+                Épico KR Tático
+            </span>
+            <div style='flex:1; margin-left:14px; display:flex; overflow:hidden; border-radius:4px; height:24px;'>
+                " &
+                IF([@AFazerP] > 0,
+                    "<div style='background:#888888; flex:" & [@AFazerP] & "; 
+                                color:white; font-size:13px; text-align:center; 
+                                display:flex; align-items:center; justify-content:center; font-weight:bold;'>" & [@AFazerP] & "</div>",
+                    ""
+                ) &
+                IF([@AtrasadoP] > 0,
+                    "<div style='background:#A70F2D; flex:" & [@AtrasadoP] & "; 
+                                color:white; font-size:13px; text-align:center; 
+                                display:flex; align-items:center; justify-content:center; font-weight:bold;'>" & [@AtrasadoP] & "</div>",
+                    ""
+                ) &
+                IF([@CanceladoP] > 0,
+                    "<div style='background:#F58721; flex:" & [@CanceladoP] & "; 
+                                color:white; font-size:13px; text-align:center; 
+                                display:flex; align-items:center; justify-content:center; font-weight:bold;'>" & [@CanceladoP] & "</div>",
+                    ""
+                ) &
+                IF([@EmProgressoP] > 0,
+                    "<div style='background:#33C733; flex:" & [@EmProgressoP] & "; 
+                                color:white; font-size:13px; text-align:center; 
+                                display:flex; align-items:center; justify-content:center; font-weight:bold;'>" & [@EmProgressoP] & "</div>",
+                    ""
+                ) &
+                IF([@FinalizadoP] > 0,
+                    "<div style='background:#3E7FF7; flex:" & [@FinalizadoP] & "; 
+                                color:white; font-size:13px; text-align:center; 
+                                display:flex; align-items:center; justify-content:center; font-weight:bold;'>" & [@FinalizadoP] & "</div>",
+                    ""
+                )
+                & "
+            </div>
+        </div>
+
+
+        <!-- Avanço Tático (barra de progresso) -->
+        <div style='margin-top:18px; padding-top:14px; border-top:2px solid #f0f0f0;'>
+            <div style='font-size:15px; color:#666; margin-bottom:6px; font-weight:600;'>% Avanço Tático</div>
+            
+            <!-- Trilha -->
+            <div style='background:#e9ecef; height:28px; border-radius:14px; overflow:hidden; position:relative;'>
+                
+                <!-- Barra preenchida -->
+                <div style='background:linear-gradient(90deg, #007bff, #0056b3); 
+                            width:" & FORMAT([!Med_%_Avanco_Geral]*100, "0") & "%; 
+                            height:100%; 
+                            text-align:center; 
+                            color:white; 
+                            font-size:13px; 
+                            font-weight:bold; 
+                            line-height:28px;
+                            transition:width 0.3s ease;'>
+                    " & FORMAT([!Med_%_Avanco_Geral]*100, "0") & "%
+                </div>
+            </div>
+        </div>
+
+    </div>
+    ",
+    ""
+)
+& "</div>"
